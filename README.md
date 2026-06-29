@@ -1,39 +1,39 @@
-# 单词本
+# WordBook
 
-一个本地运行的 macOS 单词本，不需要浏览器或服务器。
+A local macOS vocabulary notebook for TOEFL study. It runs as a desktop app and does not require a browser or a web server.
 
-## 运行
+## Run
 
-- 双击 `单词本.app`
-- 或双击 `run.command`
-- 或在当前目录运行：`python3 src/vocab_app.py`
-- 想固定到程序坞，双击 `添加到程序坞.command`
-- 点红色关闭按钮只会收起窗口，应用继续在程序坞运行；点程序坞图标会重新打开窗口，`Cmd+Q` 才会真正退出
+- Double-click `单词本.app`
+- Or double-click `run.command`
+- Or run `python3 src/vocab_app.py` from this directory
+- To pin the app to the Dock, double-click `添加到程序坞.command`
+- Closing the red window button only hides the window; the app keeps running in the Dock. Click the Dock icon to reopen it, and use `Cmd+Q` to quit for real.
 
-首次启动会从 `托福乱序.xlsx` 导入词库，并在 `data/vocab.db` 保存你的个人单词本。
+On first launch, the app imports words from `托福乱序.xlsx` and stores your personal notebook in `data/vocab.db`.
 
-## 功能
+## Features
 
-- 搜索英文单词或词组，按回车或点“添加”后自动加入单词本
-- 每次搜索成功都会记录搜索次数；搜索详情里会逐行显示每一次搜索时间，“我的单词”表格里显示次数和最近搜索。只要已经在单词本里，次数至少显示为 1
-- 输入时显示浅灰色联想补全，按 Tab 或右方向键接受补全
-- 点“新词/词组”可以手动添加原词库里没有的单词或词组，保存后会同时进入词库和单词本
-- 点“导入词库”可以导入 `.xlsx`、`.csv`、`.tsv`，会自动识别“单词/词组 / 音标 / 解释”或 `word/phrase / phonetic / definition` 这类列名
-- 点“刷新小组件”会导出真实 WidgetKit 小组件读取的数据；这一步第一次可能触发 macOS 权限提示，点 Allow 即可
-- `Cmd+E` 清空搜索页输入；背诵页会清空还没答对的输入
-- 背诵支持“英译中”和“中译英”，并可选择单词、词组或全部，每组最多 40 个
-- `Cmd+Enter` 判断；判断后会先显示错题正确答案，再点“下一轮”继续，`Option+N` 也可进入下一轮
+- Search English words or phrases and automatically add them to your notebook.
+- Track search count and search history for every saved entry. Any item in the notebook shows at least one search count.
+- Inline gray autocomplete while typing; press Tab or Right Arrow to accept a suggestion.
+- Add custom words or phrases that are not in the source dictionary.
+- Import vocabulary libraries from `.xlsx`, `.csv`, or `.tsv` files. The importer recognizes columns such as `word/phrase`, `phonetic`, and `definition`.
+- Refresh real WidgetKit widget data from the app. The first refresh may trigger a macOS privacy prompt; choose Allow if you want the system widget to read the latest snapshot.
+- `Cmd+E` clears the search input; on the practice page it clears unfinished answers.
+- Practice supports English-to-Chinese and Chinese-to-English modes, with separate scopes for words, phrases, or all entries.
+- Each practice round shows up to 40 entries. Press `Cmd+Enter` to check answers, then use the Next Round button or `Option+N` to retry only the missed items.
 
-## 真实 macOS 小组件
+## macOS Widget
 
-真实桌面小组件需要 Xcode 构建 WidgetKit extension：
+The real desktop widget is implemented with WidgetKit and must be built with Xcode.
 
-1. 双击 `打开小组件工程.command`
-2. 给 `WordBookWidgetHost` 和 `WordBookWidgetExtension` 设置你的 Team
-3. 运行 `WordBookWidgetHost`
-4. 桌面右键编辑小组件，添加“单词本”
+1. Double-click `打开小组件工程.command`.
+2. Set your Team for both `WordBookWidgetHost` and `WordBookWidgetExtension`.
+3. Run `WordBookWidgetHost` from Xcode.
+4. Edit desktop widgets and add `单词本`.
 
-命令行编译验证：
+Command-line build check:
 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
@@ -45,4 +45,6 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
   build
 ```
 
-英译中会接受你输入的中文含义片段；中译英按英文单词大小写不敏感判断。
+## Answer Checking
+
+English-to-Chinese accepts meaningful Chinese fragments from the definition. Chinese-to-English is case-insensitive and ignores punctuation/spacing differences.
