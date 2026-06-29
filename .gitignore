@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+*/.DS_Store
+*.xcuserstate
+xcuserdata/
+data/*.db
+data/*.db-*
+logs/*.log
+build/
